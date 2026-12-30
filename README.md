@@ -1,84 +1,58 @@
-# CRM workspace
-**05 / Full-stack engineering · business workflow prototype**
+# LevarisUp CRM — original frontend portfolio
+**05 / Full-stack engineering · private business workflow project**
 
-> A portfolio case study by Samuele Giovanni Lana. A CRM workspace concept exploring the relationship between lead discovery, record management, activity tracking and reporting.
+> Portfolio case study by Samuele Giovanni Lana. The public preview is compiled from the original project's React/TypeScript interface components, Tailwind styles, navigation and visual system, with a new isolated local data adapter. It is not a redesigned mockup.
 
-`NEXT.JS`  ·  `REACT`  ·  `TYPESCRIPT`  ·  `SUPABASE`  ·  `TAILWIND CSS`
+`NEXT.JS`  ·  `REACT`  ·  `TYPESCRIPT`  ·  `TAILWIND CSS`  ·  `RADIX UI`
 
-## 01 / Overview
+## Public frontend
+
+The public site uses the original layout, typography, UI components and Italian interface copy for the Dashboard, Lead workspace, lead-detail page and dialogs, Events calendar, Reports, and Blacklist. The production-style static bundle contains only the reviewed frontend and its frontend dependencies. All record names, events, contact histories, pipeline values and statuses are fictional examples.
+
+| Explore | Preview capability |
+| --- | --- |
+| Dashboard | Metric cards, pipeline distribution, today's events and recent leads, derived from local sample fixtures |
+| Lead records | Search, category/city/status filters, original table and Kanban layouts, drag-and-drop status changes and local edit/create dialog |
+| Record detail | Original record layout, tabs, pipeline context, contact-log and restriction controls using local state |
+| Events | Original calendar navigation, events and local event editing/completion |
+| Report | Original reporting layout and calculations from fictional records |
+| Blacklist | Original management layout with locally simulated restriction actions |
+| Lead Finder / Compliance | Navigation retained, private integrations and internal monitoring disabled explicitly |
+
+Authentication, real data acquisition, live API calls, real contact channels, backend/database access and internal compliance monitoring are not part of this public version. Contact links are disabled, and data changes reset when the page reloads. No real submission is performed.
+
+## Design rationale
 
 A CRM is not simply a database with a user interface: it is a workspace for deciding what needs attention, finding context, and carrying a task forward. The experience was designed around that everyday loop rather than around a single dashboard.
 
-The local prototype includes authentication and dashboard routes, lead discovery, records and detail views, activity, reporting, compliance-oriented views, and supporting API, migration and test files.
+The original frontend employs a persistent navigation shell, semantic color tokens, neutral surfaces, subtle borders, consistent spacing, light/dark theme tokens and status-specific visual indicators. A lead list and stage-oriented workflow answer different questions, so a table and board are provided rather than forcing one representation to serve every task.
 
-![Anonymized overview interface illustration](assets/overview-illustration.svg)
+The dedicated record detail and contact-log components support focused review. Calendar and reporting use a distinct page hierarchy for time-based tasks and operational insights. This division makes it easier to preserve predictable state handling within each activity.
 
-*Illustrative reconstruction, not an original screenshot. The layout, sample figures, names and report presentation are newly authored for this portfolio. No actual metrics, records or integrations are shown.*
-
-## 02 / Review and follow-up
-
-The lead workspace is a high-density interface where organisation matters as much as presentation. The implementation separates table and board components from record detail and contact-log components. That creates room for both quick scanning and focused review.
-
-![Anonymized lead management illustration](assets/lead-review-illustration.svg)
-
-*Illustrative reconstruction, not an original screenshot. The side-by-side arrangement, stages, filters, fictional records and sample timeline explain the workspace concept; they are not a claim that every shown control exists in the exact arrangement.*
-
-## 03 / Product decisions
-
-| Problem | Design response | Trade-off |
-| --- | --- | --- |
-| Operational information can become overwhelming. | Use a shared navigation shell and distinct task-oriented pages. | More views need consistent navigation and component behavior. |
-| A record list and a stage-oriented workflow answer different questions. | Explore both table and board components for lead management. | Different representations must stay coherent when status changes. |
-| Reviewing a lead is different from editing its details. | Provide a dedicated detail experience and contact-log component. | Detail context and record updates need predictable state handling. |
-| Visually dense screens must remain legible. | Use semantic color tokens, neutral surfaces, subtle borders, consistent spacing and a restrained accent; the prototype includes light/dark theme tokens. | Visual restraint puts more responsibility on typography, grouping and status labels. |
-
-The illustrations translate these priorities into a public, generic UI. They deliberately do not reproduce the original layout, brand, customer content or implementation.
-
-## 04 / Information architecture
+## Information architecture
 
 ```mermaid
 flowchart TD
     Workspace[Workspace shell] --> Overview[Dashboard]
-    Workspace --> Discovery[Lead discovery]
     Workspace --> Records[Lead records]
     Workspace --> Activity[Events and activity]
     Workspace --> Reporting[Reports]
-    Workspace --> Compliance[Compliance-oriented views]
+    Workspace --> Restriction[Blacklist]
+    Workspace -. Private integration omitted .-> Discovery[Lead Finder]
+    Workspace -. Private monitoring omitted .-> Compliance[Compliance]
     Records --> Table[Record table]
     Records --> Board[Stage board]
     Records --> Details[Record details]
     Details --> Log[Contact log]
 ```
 
-This diagram summarizes the verified project structure without revealing private routes, payloads, implementation details or business rules.
+## Engineering and privacy
 
-## 05 / Engineering approach
+The private application was built around Next.js, React, TypeScript, Tailwind CSS, Radix UI, TanStack Query and Table, Zod, React Hook Form, and Supabase client/SSR packages. Its backend, original database types, API routes, migration files, server middleware, authentication, and environment configuration are withheld.
 
-```mermaid
-flowchart LR
-    A[Frontend components] --> B[Application routes and state]
-    B --> C[API route modules]
-    C --> D[Data and authentication layer]
-    B --> E[Reporting and activity views]
-    C -. Integration concept .-> F[External services]
-```
+For the public version, only the approved interface and public visual elements were retained. Server and API-dependent logic was removed and replaced with an in-memory sample-data provider. Navigation is local; a static-site-compatible production build uses relative asset URLs, no source maps and no backend endpoints. A Content Security Policy prohibits outbound connections and real form submissions. The production build and DOM navigation across the main views were checked; the public bundle is not a connected deployment of the original application.
 
-| Layer | Technologies explored |
-| --- | --- |
-| Application | Next.js, React, TypeScript |
-| Interface | Tailwind CSS, Radix UI, Framer Motion |
-| State and data | TanStack Query, TanStack Table, Zustand |
-| Input validation | Zod, React Hook Form |
-| Persistence and authentication | Supabase client and SSR packages |
-| Quality tooling | Vitest configuration and test files |
-
-The source tree contains both application pages and reusable interface components. It includes a lead table, stage board, lead detail and contact-log elements, migration files and API modules. The technologies above were verified from dependencies and project structure, not inferred from the illustration.
-
-## 06 / Prototype boundaries
-
-This is a private-work prototype, not an open-source repository of the original CRM. The public material intentionally excludes original source code, actual customer and prospect information, proprietary workflows, database schema, endpoints, credentials and client-specific branding.
-
-No production deployment, successful external integration, customer adoption, compliance certification, performance benchmark or business outcome is asserted. The images are public visual explanations using synthetic fixtures, not production screenshots or a live connected demo.
+No original customer or prospect information, proprietary data model, credentials, private business integration or measurable actual business result is published. There are no claims of production security guarantees, compliance certification, performance benchmarks, customer adoption or commercial conversion in the sample preview.
 
 ## Selected work
 
