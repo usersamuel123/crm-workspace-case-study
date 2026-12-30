@@ -1,4 +1,6 @@
 # LevarisUp CRM — original frontend portfolio
+
+**[Open the original frontend preview ↗](https://usersamuel123.github.io/crm-workspace-case-study/)**
 **05 / Full-stack engineering · private business workflow project**
 
 > Portfolio case study by Samuele Giovanni Lana. The public preview is compiled from the original project's React/TypeScript interface components, Tailwind styles, navigation and visual system, with a new isolated local data adapter. It is not a redesigned mockup.
